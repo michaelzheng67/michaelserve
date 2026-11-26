@@ -20,6 +20,5 @@ cmake --preset release && cmake --build --preset release                       #
 | `release-native` | adds `-march=native` (AVX2/AVX-512 etc. for *this* CPU). Faster, but the binary may not run on other machines. Trading shops do this too: build for the exact production box. |
 
 ## Warnings are errors
-`-Wconversion -Wsign-conversion` will be annoying at first and pay off: the engine mixes `int64_t`
-sequence IDs, `int32_t` token IDs/positions and `size_t` container sizes. A silent narrowing there
-can become a wrong block index. Fix these with explicit `static_cast`, which makes the intent visible.
+`-Wall -Wextra -Wpedantic -Werror` plus shadowing, virtual-dtor, old-style-cast checks.
+Integer conversion/sign warnings are off by choice (see AGENTS.md decisions log).

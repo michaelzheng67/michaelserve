@@ -7,7 +7,8 @@
 
 namespace michaelserve {
 
-// step_time = base_overhead + prefill_per_token * (total prefill tokens) + decode_per_seq * (decode seqs)
+// step_time = base_overhead + prefill_per_token * (total prefill tokens) + decode_per_seq * (decode
+// seqs)
 //
 // Defaults are rough guesses for a ~1B model on one modern GPU. They are placeholders until we
 // calibrate against llama.cpp in Milestone 11. What matters for now is the *shape*:
@@ -46,7 +47,8 @@ class SimBackend final : public Backend {
   [[nodiscard]] TokenId fake_token(SeqId seq_id, std::int32_t pos) const;
 
  private:
-  // TODO(you): members.
+  SimConfig config_;
+  Clock* clock_;
 };
 
 }  // namespace michaelserve

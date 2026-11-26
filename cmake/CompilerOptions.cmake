@@ -3,7 +3,7 @@ function(michaelserve_set_warnings target)
   target_compile_options(${target} PRIVATE
     -Wall -Wextra -Wpedantic
     -Wshadow            # a local hiding a member is a classic bug source
-    -Wconversion -Wsign-conversion  # int64 <-> int32 token/position mixups
+    -Wno-sign-compare   # owner's call: int/size_t cast noise isn't worth it here
     -Wnon-virtual-dtor  # deleting via base pointer without virtual dtor = UB
     -Wold-style-cast
     -Woverloaded-virtual

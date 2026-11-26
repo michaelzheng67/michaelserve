@@ -298,6 +298,7 @@ _(Record decisions here as they're made: date — decision — reason.)_
 - 2026-11-26 — SimBackend never emits EOS; output length set by `max_tokens` (vLLM `ignore_eos` style). Fake tokens = hash(seed, seq_id, pos). — Deterministic, batch-independent.
 - 2026-11-26 — Backend::step(span<const SeqInput>, vector<SeqOutput>& out) with reused out buffer; block table deferred to M4. — No steady-state allocation.
 - 2026-11-26 — Sim config as a C++ struct for M1; JSON config files deferred to M2. — Keep M1 small.
+- 2026-11-26 — Dropped -Wconversion / -Wsign-conversion / -Wsign-compare. — Cast noise added friction without learning value.
 - 2026-11-26 — Owner implements core mechanisms; agent scaffolds interfaces + tests and reviews. — Learning is the primary goal.
 
 ---
