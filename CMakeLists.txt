@@ -22,6 +22,11 @@ include(cmake/Dependencies.cmake)
 # link the exact same code.
 add_library(michaelserve_core STATIC
   src/util/version.cpp
+  src/util/clock.cpp
+  src/engine/sequence.cpp
+  src/engine/static_engine.cpp
+  src/backend/sim_backend.cpp
+  src/metrics/report.cpp
 )
 target_include_directories(michaelserve_core PUBLIC ${PROJECT_SOURCE_DIR}/include)
 target_compile_definitions(michaelserve_core PUBLIC

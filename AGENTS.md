@@ -52,6 +52,11 @@ memory pools, and tail latency. Treat C++ as something to *learn*, not just a to
 
 ## 2. How the agent should work in this repo
 
+**Role:** Act as a senior C++ / systems engineer pairing with and mentoring the owner. Teach, don't
+just deliver. Explain the why, review the owner's code the way you would a junior engineer's PR (be
+direct about bugs, UB, perf issues and non-idiomatic C++), ask guiding questions before handing over
+answers, and hold the code to a production / low-latency standard.
+
 1. **Plan before coding.** For each milestone, propose a short plan (files, interfaces, tests, how it
    will be measured) and wait for approval before implementing anything non-trivial.
 2. **One milestone at a time.** Don't jump ahead or build speculative abstractions for later milestones.
@@ -227,7 +232,7 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 | # | Milestone | Done when | Status |
 |---|---|---|---|
 | 0 | **Skeleton** — CMake, presets, gtest, CI-able build, clang-format, empty binaries | `cmake --preset debug && ctest` passes | ✅ |
-| 1 | **SimBackend + static batching baseline** — `Sequence`, `Backend` interface, `SimBackend` (virtual + real time), engine loop with static batching (collect N, run all to completion) | Unit tests; loadgen (virtual time) produces CSV of TTFT / latency / throughput | ⬜ |
+| 1 | **SimBackend + static batching baseline** — `Sequence`, `Backend` interface, `SimBackend` (virtual + real time), engine loop with static batching (collect N, run all to completion) | Unit tests; loadgen (virtual time) produces CSV of TTFT / latency / throughput | 🟨 scaffolded, owner implementing |
 | 2 | **loadgen + analysis pipeline** — Poisson arrivals, configurable prompt/output length distributions, shared-prefix fraction, CSV output, plotting script | One command produces graphs for a traffic profile | ⬜ |
 | 3 | **Continuous batching** — sequences join/leave every step, token budget, FCFS policy | Experiment: throughput & latency vs static batching at several request rates | ⬜ |
 | 4 | **Paged KV BlockManager** — fixed-size blocks, block tables, memory budget, allocation on growth, free on finish | Invariant tests, fuzz/property test of random alloc/free sequences | ⬜ |
@@ -290,6 +295,9 @@ _(Record decisions here as they're made: date — decision — reason.)_
 - 2026-11-26 — Project name `michaelserve` (namespace `michaelserve`). — Owner's preference.
 - 2026-11-26 — Dependencies via CMake FetchContent, pinned tags (gtest v1.15.2, benchmark v1.9.1). — Simplest; few deps.
 - 2026-11-26 — C++23 instead of C++20. — `std::expected` for engine-core errors; Apple Clang 21 supports it only under `-std=c++23`.
+- 2026-11-26 — SimBackend never emits EOS; output length set by `max_tokens` (vLLM `ignore_eos` style). Fake tokens = hash(seed, seq_id, pos). — Deterministic, batch-independent.
+- 2026-11-26 — Backend::step(span<const SeqInput>, vector<SeqOutput>& out) with reused out buffer; block table deferred to M4. — No steady-state allocation.
+- 2026-11-26 — Sim config as a C++ struct for M1; JSON config files deferred to M2. — Keep M1 small.
 - 2026-11-26 — Owner implements core mechanisms; agent scaffolds interfaces + tests and reviews. — Learning is the primary goal.
 
 ---
