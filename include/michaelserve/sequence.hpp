@@ -19,7 +19,8 @@ struct SamplingParams {
 
 // One request's state as it moves through the engine.
 //
-// Lifecycle: kWaiting --mark_running()--> kRunning --append_token() hits EOS/max_tokens--> kFinished
+// Lifecycle: kWaiting --mark_running()--> kRunning --append_token() hits EOS/max_tokens-->
+// kFinished
 //
 // Rules (the tests enforce these):
 //   - The EOS token IS appended to the output and counts toward max_tokens (vLLM does the same).
@@ -52,7 +53,15 @@ class Sequence {
   [[nodiscard]] std::optional<Nanos> finish_time() const;
 
  private:
-  // TODO(you): members. Think about which fields are touched every decode step vs. once.
+  SeqId id_{0};
+  std::vector<TokenId> prompt_tokens_;
+  std::vector<TokenId> output_tokens_;
+  SamplingParams params_;
+  SeqStatus status_{SeqStatus::kWaiting};
+  FinishReason finish_reason_{FinishReason::kNone};
+  Nanos arrival_time_{0};
+  std::optional<Nanos> first_token_time_;
+  std::optional<Nanos> finish_time_;
 };
 
 }  // namespace michaelserve
