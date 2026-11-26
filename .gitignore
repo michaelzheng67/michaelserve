@@ -1,0 +1,18 @@
+# Build output (out-of-source builds go here)
+build/
+out/
+compile_commands.json
+.cache/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Raw experiment output (graphs + write-ups in docs/results/ ARE committed)
+bench/results/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
