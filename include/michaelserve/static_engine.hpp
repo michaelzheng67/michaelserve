@@ -53,7 +53,9 @@ class StaticBatchEngine {
   std::vector<RequestRecord> run(std::vector<Request> trace);
 
  private:
-  // TODO(you): members.
+  StaticEngineConfig config_;
+  Backend* backend_;
+  Clock* clock_;
 };
 
 }  // namespace michaelserve

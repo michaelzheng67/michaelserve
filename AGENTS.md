@@ -232,7 +232,7 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 | # | Milestone | Done when | Status |
 |---|---|---|---|
 | 0 | **Skeleton** — CMake, presets, gtest, CI-able build, clang-format, empty binaries | `cmake --preset debug && ctest` passes | ✅ |
-| 1 | **SimBackend + static batching baseline** — `Sequence`, `Backend` interface, `SimBackend` (virtual + real time), engine loop with static batching (collect N, run all to completion) | Unit tests; loadgen (virtual time) produces CSV of TTFT / latency / throughput | 🟨 scaffolded, owner implementing |
+| 1 | **SimBackend + static batching baseline** — `Sequence`, `Backend` interface, `SimBackend` (virtual + real time), engine loop with static batching (collect N, run all to completion) | Unit tests; loadgen (virtual time) produces CSV of TTFT / latency / throughput | ✅ |
 | 2 | **loadgen + analysis pipeline** — Poisson arrivals, configurable prompt/output length distributions, shared-prefix fraction, CSV output, plotting script | One command produces graphs for a traffic profile | ⬜ |
 | 3 | **Continuous batching** — sequences join/leave every step, token budget, FCFS policy | Experiment: throughput & latency vs static batching at several request rates | ⬜ |
 | 4 | **Paged KV BlockManager** — fixed-size blocks, block tables, memory budget, allocation on growth, free on finish | Invariant tests, fuzz/property test of random alloc/free sequences | ⬜ |
