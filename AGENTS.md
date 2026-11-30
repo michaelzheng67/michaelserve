@@ -233,7 +233,7 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 |---|---|---|---|
 | 0 | **Skeleton** — CMake, presets, gtest, CI-able build, clang-format, empty binaries | `cmake --preset debug && ctest` passes | ✅ |
 | 1 | **SimBackend + static batching baseline** — `Sequence`, `Backend` interface, `SimBackend` (virtual + real time), engine loop with static batching (collect N, run all to completion) | Unit tests; loadgen (virtual time) produces CSV of TTFT / latency / throughput | ✅ |
-| 2 | **loadgen + analysis pipeline** — Poisson arrivals, configurable prompt/output length distributions, shared-prefix fraction, CSV output, plotting script | One command produces graphs for a traffic profile | ⬜ |
+| 2 | **loadgen + analysis pipeline** — Poisson arrivals, configurable prompt/output length distributions, shared-prefix fraction, CSV output, plotting script | One command produces graphs for a traffic profile | ✅ |
 | 3 | **Continuous batching** — sequences join/leave every step, token budget, FCFS policy | Experiment: throughput & latency vs static batching at several request rates | ⬜ |
 | 4 | **Paged KV BlockManager** — fixed-size blocks, block tables, memory budget, allocation on growth, free on finish | Invariant tests, fuzz/property test of random alloc/free sequences | ⬜ |
 | 5 | **Preemption** — when out of blocks, evict victims (policy: latest-arrived first); recompute mode, then swap-to-CPU mode (simulated cost) | Experiment: load at which preemption starts; recompute vs swap cost | ⬜ |
@@ -299,6 +299,7 @@ _(Record decisions here as they're made: date — decision — reason.)_
 - 2026-11-26 — Backend::step(span<const SeqInput>, vector<SeqOutput>& out) with reused out buffer; block table deferred to M4. — No steady-state allocation.
 - 2026-11-26 — Sim config as a C++ struct for M1; JSON config files deferred to M2. — Keep M1 small.
 - 2026-11-26 — Dropped -Wconversion / -Wsign-conversion / -Wsign-compare. — Cast noise added friction without learning value.
+- 2026-11-27 — Shared-prefix fraction in loadgen deferred to Milestone 6. — Not useful until prefix caching exists.
 - 2026-11-26 — Owner implements core mechanisms; agent scaffolds interfaces + tests and reviews. — Learning is the primary goal.
 
 ---

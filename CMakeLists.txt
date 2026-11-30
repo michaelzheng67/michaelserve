@@ -25,6 +25,7 @@ add_library(michaelserve_core STATIC
   src/util/clock.cpp
   src/engine/sequence.cpp
   src/engine/static_engine.cpp
+  src/engine/trace.cpp
   src/backend/sim_backend.cpp
   src/metrics/report.cpp
 )
