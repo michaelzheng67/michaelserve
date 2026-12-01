@@ -1,10 +1,3 @@
-// TODO(you): implement. Stub returns nothing so tests fail cleanly instead of crashing.
-//
-// Tools from <random>:
-//   - std::mt19937_64 rng(seed)                       the random engine (seeded => reproducible)
-//   - std::exponential_distribution<double>(rate)     gap in seconds between arrivals
-//   - std::uniform_int_distribution<int32_t>(lo, hi)  inclusive range
-//   - std::visit(visitor, dist)                       run code for whichever alternative it holds
 #include "michaelserve/trace.hpp"
 
 #include <chrono>

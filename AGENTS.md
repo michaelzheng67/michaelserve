@@ -234,7 +234,7 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 | 0 | **Skeleton** — CMake, presets, gtest, CI-able build, clang-format, empty binaries | `cmake --preset debug && ctest` passes | ✅ |
 | 1 | **SimBackend + static batching baseline** — `Sequence`, `Backend` interface, `SimBackend` (virtual + real time), engine loop with static batching (collect N, run all to completion) | Unit tests; loadgen (virtual time) produces CSV of TTFT / latency / throughput | ✅ |
 | 2 | **loadgen + analysis pipeline** — Poisson arrivals, configurable prompt/output length distributions, shared-prefix fraction, CSV output, plotting script | One command produces graphs for a traffic profile | ✅ |
-| 3 | **Continuous batching** — sequences join/leave every step, token budget, FCFS policy | Experiment: throughput & latency vs static batching at several request rates | 🟨 scaffolded, owner implementing |
+| 3 | **Continuous batching** — sequences join/leave every step, token budget, FCFS policy | Experiment: throughput & latency vs static batching at several request rates | ✅ |
 | 4 | **Paged KV BlockManager** — fixed-size blocks, block tables, memory budget, allocation on growth, free on finish | Invariant tests, fuzz/property test of random alloc/free sequences | ⬜ |
 | 5 | **Preemption** — when out of blocks, evict victims (policy: latest-arrived first); recompute mode, then swap-to-CPU mode (simulated cost) | Experiment: load at which preemption starts; recompute vs swap cost | ⬜ |
 | 6 | **Prefix caching** — hash full blocks (hash chains include parent hash), ref counts, reuse across sequences, LRU eviction of unreferenced cached blocks, copy-on-write | Experiment: TTFT and throughput vs shared-prefix fraction | ⬜ |

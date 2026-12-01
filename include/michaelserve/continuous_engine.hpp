@@ -37,7 +37,9 @@ class ContinuousBatchEngine {
   std::vector<RequestRecord> run(std::vector<Request> trace);
 
  private:
-  // TODO(you): members.
+  ContinuousEngineConfig config_;
+  Backend* backend_;
+  Clock* clock_;
 };
 
 }  // namespace michaelserve
