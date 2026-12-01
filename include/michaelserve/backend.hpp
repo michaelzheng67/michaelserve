@@ -16,7 +16,7 @@ struct SeqInput {
   std::span<const TokenId> tokens;
   std::int32_t start_pos;  // position of tokens[0] within the sequence
   bool is_prefill;
-  // Milestone 4 adds the block table.
+  // Milestone 5 adds the block table (with preemption).
 };
 
 struct SeqOutput {
