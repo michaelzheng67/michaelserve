@@ -6,6 +6,7 @@ add_executable(michaelserve_tests
   static_engine_test.cpp
   report_test.cpp
   trace_test.cpp
+  continuous_engine_test.cpp
 )
 target_link_libraries(michaelserve_tests PRIVATE michaelserve_core GTest::gtest_main)
 michaelserve_set_warnings(michaelserve_tests)
